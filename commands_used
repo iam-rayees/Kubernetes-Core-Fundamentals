@@ -1,0 +1,181 @@
+   94  kops apply -f cluster.yml 
+   95  kops
+   96  kops create -f cluster.yml
+   97  kops update cluster --name cloudrayeez.xyz --yes --admin
+   98  validate cluster: kops validate cluster --wait 10m
+   99  kops validate cluster --wait 10m
+  100  kops validate cluster
+  101  kubectl get pods
+  102  kubectl get nodes
+  103  ku get nodes -o wide
+  104  ku get ns
+  105  ku create ns alpha
+  106  ku create ns bravo
+  107  kubectl get ns
+  108  ku run alpha1 -n alpha --image rayeez/kubegame:v1 --dry-run -o yaml
+  109  kubectl  api-resources
+  110  kubectl  api-resources --namespaced=true
+  111  kubectl explain pod
+  112  kubectl explain pod.metadata
+  113  echo '
+  114  apiVersion: v1
+  115  kind: Pod
+  116  metadata:
+  117    labels:
+  118      run: alpha1
+  119      app: nginx
+  120    name: alpha1
+  121    namespace: alpha
+  122  spec:
+  123    containers:
+  124      - image: rayeez/kubegame:v1
+  125        name: alpha1' | ku apply -f -
+  126  ku get pods
+  127  ku get pods -n alpha
+  128  cd /usr/local/bin 
+  129  wget https://github.com/ahmetb/kubectx/releases/download/v0.9.5/kubens_v0.9.5_linux_x86_64.tar.gz
+  130  ls
+  131  ls -al
+  132  tar zxvf kubens_v0.9.5_linux_x86_64.tar.gz 
+  133  rm -rf kubens_v0.9.5_linux_x86_64.tar.gz 
+  134  ls -al
+  135  cd ~
+  136  kubens
+  137  kubens alpha 
+  138  kubens
+  139  ku get pods
+  140  echo '
+  141  apiVersion: v1
+  142  kind: Pod
+  143  metadata:
+  144    labels:
+  145      run: alpha2
+  146      app: nginx
+  147    name: alpha2
+  148    namespace: alpha
+  149  spec:
+  150    containers:
+  151      - image: rayeez/kubegame:v1
+  152        name: alpha2
+  153  ---
+  154  apiVersion: v1
+  155  kind: Pod
+  156  metadata:
+  157    labels:
+  158      run: alpha3
+  159      app: nginx
+  160    name: alpha3
+  161    namespace: alpha
+  162  spec:
+  163    containers:
+  164      - image: rayeez/kubegame:v1
+  165        name: alpha3' | ku apply -f -
+  166  kubectl  get pods
+  167  ku delete pod alpha3 alpha2
+  168  kubectl  get pods
+  169  cd ~/.kube/
+  170  ls -al
+  171  kops delete cluster -f cluster.yml 
+  172  kops delete -f cluster.yml 
+  173  kops delete -f cluster.yml --yes
+  174  kops create -f cluster.yml
+  175  kops update cluster --name cloudrayeez.xyz --yes
+  176  kops validate cluster --wait 10m
+  177  cd ~/.kube/
+  178  ls -al
+  179  cat config
+  180  cd ~
+  181  kops export kubecfg --name cloudrayeez.xyz --admin
+  182  kubectl get nodes
+  183  kubectl config view --minify
+  184  kops get cluster <cluster-name> -o yaml | grep -A5 loadBalancer
+  185  kops get cluster cloudrayeez.xyz -o yaml | grep -A5 loadBalancer
+  186  kops edit cluster cloudrayeez.xyz
+  187  kops update cluster --yes
+  188  kops rolling-update cluster --yes
+  189  ku get nodes
+  190  ku config get contexts
+  191  ku config get-contexts
+  192  cd ~/.kube/
+  193  ls -al
+  194  cat config 
+  195  cd ~
+  196  kubens
+  197  ku create na alpha
+  198  ku create ns alpha
+  199  ku create ns bravo
+  200  kubens alpha
+  201  kubens
+  202  echo 'apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: alpha1
+    app: nginx
+  name: alpha1
+  namespace: alpha
+spec:
+  containers:
+    - image: rayeez/kubegame:v1
+      name: alpha1
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: alpha2
+    app: nginx
+  name: alpha2
+  namespace: alpha
+spec:
+  containers:
+    - image: rayeez/kubegame:v1
+      name: alpha2' | ku apply -f -
+  203  kubectl get pods
+  204  ku get pods
+  205  ku get svc
+  206  ku expose pod alpha1 --port 8000 --target-port 80 --type NodePort
+  207  ku get svc
+  208  ku get pods -o wide
+  209  ku get svc -o wide
+  210  ku delete pod alpha1
+  211  ku get svc -o wide
+  212  ku delete pod alpha2
+  213  ku get svc -o wide
+  214  ku describe svc 
+  215  ku get svc -o wide
+  216  ku get pods -o wide
+  217  ku get svc -o wide
+  218  ku describe svc 
+  219  echo '
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: alpha1
+    app: nginx
+  name: alpha1
+  namespace: alpha
+spec:
+  containers:
+    - image: rayeez/kubegame:v1
+      name: alpha1' | ku apply -f -
+  220  ku get pods
+  221  ku get svc
+  222  ku describe svc 
+  223  ku get pods -o wide
+  224  kubectl get pods -o wide
+  225  nano replicaset.yaml
+  226  ku apply -f replicaset.yaml 
+  227  ku get pods
+  228  ku delete pod alpha1
+  229  ku delete pod frontend-nd2mn
+  230  ku delete pod frontend-vzpbs
+  231  kubectl get ns
+  232  kubens
+  233  kubectl explain pod
+  234  kubectl explain pod.kind
+  235  kubectl explain pod.metadata
+  236  ku api-resources
+  237  ku api-resources --namespaced=true
